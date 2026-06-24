@@ -1,3 +1,3 @@
 this is file A
 
-file changed
+file changed for testing
