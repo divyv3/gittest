@@ -13,14 +13,15 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                git branch: 'main',
-                    url: 'https://github.com/yourusername/terraform-azure.git'
+                git branch: 'master',
+                credentialsId: 'github',
+                    url: 'https://github.com/divyv3/gittest.git'
             }
         }
 
         stage('Terraform Init') {
             steps {
-                dir('environments/dev') {
+                dir('terraform-azure-vm/enviornment/dev') {
                     sh 'terraform init'
                 }
             }
@@ -28,7 +29,7 @@ pipeline {
 
         stage('Terraform Validate') {
             steps {
-                dir('environments/dev') {
+                dir('terraform-azure-vm/enviornment/dev') {
                     sh 'terraform validate'
                 }
             }
@@ -36,7 +37,7 @@ pipeline {
 
         stage('Terraform Plan') {
             steps {
-                dir('environments/dev') {
+                dir('terraform-azure-vm/enviornment/dev') {
                     sh 'terraform plan -out=tfplan'
                 }
             }
@@ -44,7 +45,7 @@ pipeline {
 
         stage('Terraform Apply') {
             steps {
-                dir('environments/dev') {
+                dir('terraform-azure-vm/enviornment/dev') {
                     sh 'terraform apply -auto-approve tfplan'
                 }
             }
